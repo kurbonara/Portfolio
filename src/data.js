@@ -6,9 +6,9 @@ export const profile = {
   // Paragraphs in the "About" parts of the site.
   about: [
     "I'm a BSIT student at Bulacan State University, majoring in Web and Mobile Development. I like building things people actually use: a commute guide for Metro Manila, an attendance system for student orgs, and small Mac apps that make everyday computer stuff nicer.",
-    "I also make games in Unity, and design and edit in Photoshop, Illustrator, Premiere Pro, and After Effects. I'm looking for an internship where I can help build real products and keep learning.",
+    "I also make games in Unity, and design and edit in Photoshop, Illustrator, Premiere Pro, and After Effects. Right now I'm an intern at Inquirer.net, building real products and learning on the job.",
   ],
-  status: 'Open to internships',
+  status: 'Intern at Inquirer.net',
   facts: [
     { label: 'Studying', value: 'BSIT, BulSU' },
     { label: 'Focus', value: 'React · Unity' },
@@ -38,7 +38,8 @@ export const categories = [
   { id: 'game', label: 'Games' },
 ]
 
-// Every project, in the order they appear. `featured` ones get a wide card on the home page.
+// Every project, in the order they appear. `featured` ones lead: small tiles on the home page,
+// wide cards on the Projects page.
 // `cover` is a screenshot in public/projects/; projects without one show drawn artwork instead.
 // `color` tints the project's page and card glow; `icon` is its logo in public/icons/.
 export const projects = [
@@ -64,7 +65,7 @@ export const projects = [
     platform: 'Web · PWA',
     year: '2026',
     url: 'https://sakay-ph.vercel.app',
-    cover: '/projects/sakay.jpg',
+    cover: '/projects/sakay.webp',
     summary:
       'A commute guide where people search one place for jeepney, bus, UV Express, tricycle, and train routes, with step-by-step directions, signboards, fares, and travel times.',
     problem:
@@ -77,7 +78,7 @@ export const projects = [
   {
     id: 'dalo',
     color: '#0f766e',
-    icon: '/icons/dalo.png',
+    icon: '/icons/dalo.svg',
     features: [
       { title: "QR tickets", text: "Every attendee gets a ticket tied to their account, with a 128-bit code that can't be guessed." },
       { title: "Scan in, scan out", text: "Any officer's phone becomes a scanner, and every scan is logged with who and when." },
@@ -96,7 +97,7 @@ export const projects = [
     platform: 'Web',
     year: '2026',
     url: 'https://dalo-ph.vercel.app',
-    cover: '/projects/dalo.jpg',
+    cover: '/projects/dalo.webp',
     summary:
       'Replaces paper sign-in sheets and Google Forms with QR tickets, scan-in/scan-out, automatic attendance reports, and e-certificates for everyone who actually stayed.',
     problem:
@@ -126,7 +127,7 @@ export const projects = [
     platform: 'Web · Mobile',
     year: '2026',
     date: 'March 2026',
-    cover: '/projects/ilabcict.jpg',
+    cover: '/projects/ilabcict.webp',
     summary:
       'A web and mobile platform our capstone team built to replace chats, logbooks, and verbal requests for BulSU CICT lab maintenance with one ticketing and equipment-tracking system.',
     problem:
@@ -156,7 +157,7 @@ export const projects = [
     kind: 'Unity Game Project',
     platform: 'Windows · macOS · iOS',
     year: '2026',
-    cover: '/projects/fogbound.jpg',
+    cover: '/projects/fogbound.webp',
     summary:
       "A 3D horror-survival game where you row between fog-bound islands, following a lost keeper's journal to light a signal fire and escape.",
     problem:
@@ -184,7 +185,7 @@ export const projects = [
     kind: 'Client website',
     platform: 'Web',
     year: '2026',
-    cover: '/projects/jinx.jpg',
+    cover: '/projects/jinx.webp',
     summary:
       "A website for JINX's Mobile Legends pilot service, with rate cards, a rank-to-rank price calculator, and a theme picker based on Kagura's skins.",
     problem:
@@ -214,7 +215,7 @@ export const projects = [
     kind: 'Personal project',
     platform: 'macOS',
     year: '2026',
-    cover: '/projects/clipshelf.jpg',
+    cover: '/projects/clipshelf.webp',
     summary:
       'A menu-bar clipboard manager that keeps everything you copy (text, links, images, and files), searchable from anywhere with one shortcut.',
     problem:
@@ -242,7 +243,7 @@ export const projects = [
     kind: 'Personal project',
     platform: 'macOS',
     year: '2026',
-    cover: '/projects/mousey.jpg',
+    cover: '/projects/mousey.webp',
     summary:
       'Makes a regular mouse feel like a Magic Mouse on macOS: smooth scrolling, plus side-button gestures for Mission Control, app switching, and Spaces.',
     problem:
@@ -272,7 +273,7 @@ export const projects = [
     kind: 'Personal project',
     platform: 'macOS',
     year: '2026',
-    cover: '/projects/tangerine.jpg',
+    cover: '/projects/tangerine.webp',
     summary:
       'My own take on Tangerine for Mac: hold Shift while dragging a file and a wheel of conversions for that file type appears at the cursor. Drop it on one and the result is saved next to the original.',
     problem:

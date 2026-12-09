@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import Reveal from '../components/Reveal.jsx'
 import useTitle from '../components/useTitle.js'
 import { profile, projects } from '../data.js'
-import { Hero, ProjectFilters, ProjectGrid, CopyEmail, Arrow } from '../components/Sections.jsx'
+import { Hero, ProjectFilters, ProjectList, CopyEmail, Arrow } from '../components/Sections.jsx'
 
 // A few headline tools for the home page; the full list lives on the About page.
 const TOOLBOX = ['React', 'Next.js', 'TypeScript', 'Supabase', 'Swift', 'SwiftUI', 'Unity', 'C#', 'Figma', 'After Effects']
@@ -28,13 +28,13 @@ export default function Home() {
 
       <section className="container work" id="work">
         <div className="work__head">
-          <h2 className="work__title">Things I've built</h2>
+          <Reveal as="h2" className="work__title">Things I've built</Reveal>
           <ProjectFilters active={filter} onChange={setFilter} />
         </div>
-        <ProjectGrid filter={filter} preview={filter === 'all' ? preview : null} />
+        <ProjectList filter={filter} preview={filter === 'all' ? preview : null} />
       </section>
 
-      {/* A strip of tools that slides by. Doubled so the loop is seamless. */}
+      {/* A strip of tools that slides by, full width. Doubled so the loop is seamless. */}
       <div className="marquee" aria-label="Tools I use">
         <div className="marquee__track">
           {[...TOOLBOX, ...TOOLBOX].map((t, i) => (
@@ -55,17 +55,19 @@ export default function Home() {
             More about me, skills & education <Arrow />
           </Link>
         </Reveal>
-        <Reveal className="ba ba--status" delay={80}>
-          <span className="status__dot" aria-hidden="true" />
-          <strong>{profile.status}</strong>
+        <Reveal className="ba ba--status" delay={60}>
+          <strong>
+            <span className="status__dot" aria-hidden="true" />
+            {profile.status}
+          </strong>
           <span className="ba__hand">say hi!</span>
         </Reveal>
-        <Reveal className="ba ba--count" delay={140}>
+        <Reveal className="ba ba--count" delay={100}>
           <strong>{projects.length}</strong>
           <span>projects built & counting</span>
         </Reveal>
         {[...profile.facts, { label: 'Based in', value: profile.city }].map((f, i) => (
-          <Reveal key={f.label} className={`ba ba--fact ba--fact-${i}`} delay={120 + i * 60}>
+          <Reveal key={f.label} className={`ba ba--fact ba--fact-${i}`} delay={140 + i * 40}>
             <span>{f.label}</span>
             <strong>{f.value}</strong>
           </Reveal>
@@ -74,15 +76,14 @@ export default function Home() {
 
       <section className="container" id="contact">
         <Reveal className="cta-panel">
-          <span className="cta-panel__sticker">open to internships!</span>
-          <h2 className="cta-panel__title">Got an internship or a project? Let's talk.</h2>
+          <h2 className="cta-panel__title">Got a project in mind? Let's talk.</h2>
           <p className="cta-panel__sub">Drop me a message. I'd love to hear about it.</p>
           <div className="cta__actions">
-            <CopyEmail className="btn btn--light" />
-            <a className="btn btn--ghost-light" href={`mailto:${profile.email}`}>
+            <CopyEmail className="btn btn--solid" />
+            <a className="btn btn--outline" href={`mailto:${profile.email}`}>
               Email me
             </a>
-            <Link className="btn btn--ghost-light" to="/contact">
+            <Link className="btn btn--outline" to="/contact">
               Send a message
             </Link>
           </div>

@@ -67,9 +67,10 @@ const social = {
   ),
 }
 
-function Icon({ children, size = 18 }) {
+// `name` gives each icon its own hover move (see "Hover" in index.css).
+function Icon({ children, size = 18, name }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg className={name ? `ic ic--${name}` : 'ic'} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {children}
     </svg>
   )
@@ -116,12 +117,12 @@ export default function Nav() {
         <nav className="side__links" aria-label="Primary">
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} end={l.end} aria-label={l.label}>
-              <Icon>{icon[l.icon]}</Icon>
+              <Icon name={l.icon}>{icon[l.icon]}</Icon>
               <span className="side__tip">{l.label}</span>
             </NavLink>
           ))}
           <a href={profile.resume} target="_blank" rel="noreferrer" aria-label="Résumé (PDF)">
-            <Icon>{icon.resume}</Icon>
+            <Icon name="resume">{icon.resume}</Icon>
             <span className="side__tip">résumé ↗</span>
           </a>
         </nav>

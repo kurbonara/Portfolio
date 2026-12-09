@@ -3,6 +3,7 @@ import Reveal from '../components/Reveal.jsx'
 import Cover from '../components/Cover.jsx'
 import useTitle from '../components/useTitle.js'
 import NotFound from './NotFound.jsx'
+import { ArrowNE } from '../components/Sections.jsx'
 import { projects } from '../data.js'
 
 // One project: a tinted header, the cover, quick facts, then problem → what I made →
@@ -53,7 +54,7 @@ export default function Project() {
           <Reveal className="pj-head__actions" delay={140}>
             {p.url && (
               <a className="btn pj-btn" href={p.url} target="_blank" rel="noreferrer">
-                Visit live site ↗
+                Visit live site <ArrowNE />
               </a>
             )}
             <a className="btn btn--outline" href="#features">

@@ -1,12 +1,8 @@
-/* Shared look for every project cover: brand gradient + dot grid + one window style. */
+/* Shared look for every project cover: one window style on a transparent canvas.
+   The site draws the backdrop behind each cover, so it follows the light/dark theme. */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { width: 1440px; height: 900px; overflow: hidden; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif; -webkit-font-smoothing: antialiased; position: relative; background: var(--bg); }
-.mesh { position: absolute; inset: 0; background:
-  radial-gradient(60% 70% at 15% 10%, var(--c1), transparent 70%),
-  radial-gradient(55% 65% at 90% 25%, var(--c2), transparent 70%),
-  radial-gradient(70% 70% at 60% 110%, var(--c3), transparent 70%), var(--bg); }
-.dots { position: absolute; inset: 0; background-image: radial-gradient(var(--dot, rgba(255,255,255,.28)) 1.3px, transparent 1.6px); background-size: 28px 28px; mask-image: linear-gradient(180deg, #000, transparent 85%); }
+html, body { width: 1440px; height: 900px; overflow: hidden; background: transparent; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif; -webkit-font-smoothing: antialiased; position: relative; }
 .win { position: absolute; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 50px 100px -30px rgba(10,10,40,.45), 0 20px 40px -20px rgba(10,10,40,.3); }
 .win--dark { background: #111; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 50px 100px -30px rgba(0,0,0,.7); }
 .bar { height: 46px; display: flex; align-items: center; gap: 8px; padding: 0 18px; background: #f6f6f7; border-bottom: 1px solid rgba(0,0,0,.07); position: relative; }

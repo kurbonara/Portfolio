@@ -6,9 +6,40 @@ import IconField from './IconField.jsx'
 import { Socials } from './Nav.jsx'
 import { profile, projects, categories, skills, certifications, education, awards, interests } from '../data.js'
 
+// Arrows nudge in their direction when their link is hovered (see "Hover" in index.css).
 export function Arrow() {
-  return <span aria-hidden="true">→</span>
+  return (
+    <span className="arrow" aria-hidden="true">
+      →
+    </span>
+  )
 }
+export function ArrowNE() {
+  return (
+    <span className="arrow arrow--ne" aria-hidden="true">
+      ↗
+    </span>
+  )
+}
+
+// Small line icons for the copy-email button.
+const MAIL = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+    <path d="m3.5 7 8.5 6 8.5-6" />
+  </svg>
+)
+const COPY = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="8.5" y="8.5" width="12" height="12" rx="2.5" />
+    <path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5" />
+  </svg>
+)
+const CHECK = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </svg>
+)
 
 export function SectionHead({ eyebrow, title, more, children }) {
   return (
@@ -99,8 +130,15 @@ export function CopyEmail({ className = 'btn btn--solid' }) {
     }
   }
   return (
+    // On hover the mail icon slides out, the label shifts over and a copy icon slides in.
     <button type="button" className={`${className} copy-email ${copied ? 'is-copied' : ''}`} onClick={copy}>
-      {copied ? 'Copied ✓' : 'Copy my email'}
+      <span className="swap__lead" aria-hidden="true">
+        {MAIL}
+      </span>
+      <span className="swap__label">{copied ? 'Copied' : 'Copy my email'}</span>
+      <span className="swap__trail" aria-hidden="true">
+        {copied ? CHECK : COPY}
+      </span>
     </button>
   )
 }
@@ -138,12 +176,12 @@ export function Hero({ onPick, onPreview }) {
         </Reveal>
         <Reveal as="p" className="intro__sub" delay={120}>
           <span className="status__dot" aria-hidden="true" />
-          BSIT student at Bulacan State University · {profile.status.toLowerCase()}
+          BSIT student at Bulacan State University · {profile.status.replace('Intern', 'intern')}
         </Reveal>
         <Reveal className="intro__actions" delay={200}>
           <CopyEmail />
           <a className="btn btn--outline" href={profile.resume} target="_blank" rel="noreferrer">
-            Résumé ↗
+            Résumé <ArrowNE />
           </a>
         </Reveal>
       </div>
@@ -214,11 +252,11 @@ export function ProjectCard({ project: p, wide, dim }) {
         <div className="card__foot">
           <span className="card__kind">{p.kind}</span>
           <span className="card__view" aria-hidden="true">
-            View project →
+            View project <Arrow />
           </span>
           {p.url && (
             <a className="card__live" href={p.url} target="_blank" rel="noreferrer">
-              Live ↗
+              Live <ArrowNE />
             </a>
           )}
         </div>
@@ -244,6 +282,56 @@ export function ProjectGrid({ filter = 'all', preview = null }) {
           </Reveal>
         )
       })}
+    </div>
+  )
+}
+
+// The home page's compact list: featured projects as two small tiles, the rest as one-line
+// rows. The full cards live on the Projects page.
+export function ProjectList({ filter = 'all', preview = null }) {
+  const shown = filter === 'all' ? projects : projects.filter((p) => p.category === filter)
+  const tiles = shown.filter((p) => p.featured)
+  const rows = shown.filter((p) => !p.featured)
+  const dim = (p) => (preview && p.category !== preview ? 'is-dim' : '')
+  return (
+    <div className="plist">
+      {tiles.length > 0 && (
+        <div className="plist__tiles">
+          {tiles.map((p, i) => (
+            <Reveal key={p.id} delay={i * 60}>
+              <Link to={`/projects/${p.id}`} className={`ptile ${dim(p)}`}>
+                <Cover project={p} className="ptile__cover" />
+                <span className="ptile__head">
+                  <span className="ptile__title">
+                    {p.title} <Arrow />
+                  </span>
+                  <span className="plist__year">{p.year}</span>
+                </span>
+                <span className="ptile__sub">{p.tagline}</span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      )}
+      {rows.length > 0 && (
+        <ul className="plist__rows">
+          {rows.map((p, i) => (
+            <Reveal as="li" key={p.id} delay={i * 40}>
+              <Link to={`/projects/${p.id}`} className={`prow ${dim(p)}`}>
+                <Cover project={p} className="prow__thumb" />
+                <span className="prow__text">
+                  <span className="prow__title">{p.title}</span>
+                  <span className="prow__sub">{p.tagline}</span>
+                </span>
+                <span className="prow__end">
+                  <span className="plist__year">{p.year}</span>
+                  <Arrow />
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </ul>
+      )}
     </div>
   )
 }
@@ -310,7 +398,7 @@ export function CertList() {
                   rel="noreferrer"
                   aria-label={`Verify ${c.name} (opens in a new tab)`}
                 >
-                  Verify ↗
+                  Verify <ArrowNE />
                 </a>
               )}
             </span>

@@ -46,7 +46,7 @@ export default function About() {
 
       <section className="container about-block about-fun" id="fun">
         <div className="about-fun__text">
-          <h2 className="about-block__title">Mess with my easing curves</h2>
+          <Reveal as="h2" className="about-block__title">Mess with my easing curves</Reveal>
           <p className="muted">
             Off the clock I animate in After Effects, so here's a tiny Graph Editor. Drag the handles, pick a preset,
             and watch the layer move with your curve.
@@ -58,12 +58,12 @@ export default function About() {
       </section>
 
       <section className="container about-block" id="skills">
-        <h2 className="about-block__title">Skills</h2>
+        <Reveal as="h2" className="about-block__title">Skills</Reveal>
         <SkillsTable />
       </section>
 
       <section className="container about-block" id="education">
-        <h2 className="about-block__title">Education, honors & certifications</h2>
+        <Reveal as="h2" className="about-block__title">Education, honors & certifications</Reveal>
         <div className="creds">
           <EducationAndAwards />
           <CertList />
@@ -71,7 +71,7 @@ export default function About() {
       </section>
 
       <section className="container about-block page-body" id="interests">
-        <h2 className="about-block__title">Things I'm into</h2>
+        <Reveal as="h2" className="about-block__title">Things I'm into</Reveal>
         <Interests />
       </section>
     </>
