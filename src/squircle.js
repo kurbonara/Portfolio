@@ -3,8 +3,10 @@
 // Chrome draws the squircles natively from index.css. Elsewhere, every element whose
 // border-radius uses var(--sq) is clipped to a smoothed-corner path instead (the curve
 // Figma calls "corner smoothing"), sized from its own radii and redrawn when it resizes.
-// The clip would cut the border off at the corners, so the curved part of the border is
-// painted underneath as a background layer that follows the border's live colour.
+// The clip would cut the border off at the corners, so the curved border is painted again
+// in the border's live colour: on top of the content where the element allows it (an
+// ::after layer, so a cover image filling a card's corners can't hide it), otherwise
+// underneath as a background layer.
 // Limits: box shadows are clipped away, and while an element has keyboard focus it shows
 // ordinary rounded corners so its focus ring stays visible.
 
@@ -51,7 +53,15 @@ function squirclePath(w, h, radii, x = 0, y = 0) {
 
 const RADII = ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius']
 const BG = ['backgroundImage', 'backgroundOrigin', 'backgroundSize', 'backgroundRepeat', 'backgroundPosition']
-const state = new WeakMap() // element -> { w, h, radii, base, band }
+const state = new WeakMap() // element -> { w, h, radii, base, band, over }
+
+// Whether the curved border can be drawn above the content, on an ::after layer: the element
+// must hold other elements (otherwise the background layer shows anyway), be positioned (so
+// the layer lines up with it) and have no ::after of its own. Decided once per element.
+function canOverlay(el, cs) {
+  if (el.hasAttribute('data-sq-over')) return true
+  return !!el.firstElementChild && cs.position !== 'static' && getComputedStyle(el, '::after').content === 'none'
+}
 
 function isClear(color) {
   return color === 'transparent' || /rgba?\(.*,\s*0\)$/.test(color)
@@ -79,15 +89,18 @@ function draw(el) {
       position: css.backgroundPosition,
     }
     if (R.every((r) => r === 0)) {
+      el.removeAttribute('data-sq-over')
       state.set(el, { w, h, radii: null, base })
       return
     }
+    const over = canOverlay(el, css)
     // A squircle of radius r spans 1.6r along each edge, so r = R / 1.6 matches the native look.
     const radii = R.map((r) => r / (1 + SMOOTHING))
     el.style.setProperty('--sq-r', R.map((r) => `${r}px`).join(' '))
     el.style.borderRadius = '0'
     el.style.clipPath = `path('${squirclePath(w, h, radii)}')`
-    state.set(el, { w, h, radii, base, band: null })
+    if (over) el.setAttribute('data-sq-over', '')
+    state.set(el, { w, h, radii, base, band: null, over })
   }
   paintBand(el, cs)
 }
@@ -103,12 +116,18 @@ function paintBand(el, cs = getComputedStyle(el)) {
   const { base } = st
   if (!key) {
     for (const k of BG) el.style[k] = ''
+    el.style.removeProperty('--sq-band')
     return
   }
   const half = bw / 2
   const inner = squirclePath(st.w - bw, st.h - bw, st.radii.map((r) => Math.max(0, r - half)), half, half)
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${st.w}" height="${st.h}" viewBox="0 0 ${st.w} ${st.h}"><path d="${inner}" fill="none" stroke="${color}" stroke-width="${bw}"/></svg>`
   const band = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
+  if (st.over) {
+    el.style.setProperty('--sq-bw', `${bw}px`)
+    el.style.setProperty('--sq-band', band)
+    return
+  }
   const more = base.image !== 'none'
   const join = (first, rest) => (more ? `${first}, ${rest}` : first)
   el.style.backgroundImage = join(band, base.image)

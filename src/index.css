@@ -150,6 +150,19 @@ p {
   clip-path: none !important;
   border-radius: var(--sq-r) !important;
 }
+/* The curved border, drawn above the content so a cover filling the corners can't hide it.
+   The clip makes the element a stacking context, so the z-index stays inside it. */
+.squircle-js [data-sq-over]::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--sq-bw, 0px));
+  z-index: 10;
+  background: var(--sq-band, none) 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.squircle-js [data-sq-over]:focus-visible::after {
+  display: none;
+}
 
 .container {
   width: 100%;
@@ -1487,11 +1500,13 @@ html {
   background: var(--bg-alt);
   border-color: transparent;
 }
+/* Wraps when the label and "View project" don't both fit, instead of running off the card. */
 .card__foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
   margin-top: auto;
   padding-top: 16px;
   font-size: var(--fs-sm);
