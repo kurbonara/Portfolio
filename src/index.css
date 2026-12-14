@@ -150,14 +150,17 @@ p {
   clip-path: none !important;
   border-radius: var(--sq-r) !important;
 }
-/* The curved border, drawn above the content so a cover filling the corners can't hide it.
+/* The curved border, drawn above the content so a cover filling the corners can't hide it:
+   a layer in the border colour, masked to the curve.
    The clip makes the element a stacking context, so the z-index stays inside it. */
 .squircle-js [data-sq-over]::after {
   content: '';
   position: absolute;
   inset: calc(-1 * var(--sq-bw, 0px));
   z-index: 10;
-  background: var(--sq-band, none) 0 0 / 100% 100% no-repeat;
+  background: var(--sq-c, transparent);
+  -webkit-mask: var(--sq-band, none) 0 0 / 100% 100% no-repeat;
+  mask: var(--sq-band, none) 0 0 / 100% 100% no-repeat;
   pointer-events: none;
 }
 .squircle-js [data-sq-over]:focus-visible::after {

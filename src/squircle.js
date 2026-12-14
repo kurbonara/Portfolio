@@ -55,12 +55,22 @@ const RADII = ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRight
 const BG = ['backgroundImage', 'backgroundOrigin', 'backgroundSize', 'backgroundRepeat', 'backgroundPosition']
 const state = new WeakMap() // element -> { w, h, radii, base, band, over }
 
-// Whether the curved border can be drawn above the content, on an ::after layer: the element
-// must hold other elements (otherwise the background layer shows anyway), be positioned (so
-// the layer lines up with it) and have no ::after of its own. Decided once per element.
+// Whether the curved border can be drawn above the content, on an ::after layer. Not on
+// elements that can't hold one (inputs, images) or already use their own ::after. The layer
+// needs a positioned element to line up with: a static one is made relative, unless that
+// would move an absolutely positioned descendant. Decided once per element.
+const NO_PSEUDO = new Set(['INPUT', 'TEXTAREA', 'SELECT', 'IMG', 'VIDEO', 'CANVAS', 'IFRAME'])
 function canOverlay(el, cs) {
   if (el.hasAttribute('data-sq-over')) return true
-  return !!el.firstElementChild && cs.position !== 'static' && getComputedStyle(el, '::after').content === 'none'
+  if (NO_PSEUDO.has(el.tagName) || getComputedStyle(el, '::after').content !== 'none') return false
+  if (cs.position === 'static') {
+    for (const d of el.querySelectorAll('*')) {
+      const p = getComputedStyle(d).position
+      if (p === 'absolute' || p === 'fixed') return false
+    }
+    el.style.position = 'relative'
+  }
+  return true
 }
 
 function isClear(color) {
@@ -116,18 +126,29 @@ function paintBand(el, cs = getComputedStyle(el)) {
   const { base } = st
   if (!key) {
     for (const k of BG) el.style[k] = ''
-    el.style.removeProperty('--sq-band')
+    el.style.removeProperty('--sq-c')
     return
   }
   const half = bw / 2
   const inner = squirclePath(st.w - bw, st.h - bw, st.radii.map((r) => Math.max(0, r - half)), half, half)
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${st.w}" height="${st.h}" viewBox="0 0 ${st.w} ${st.h}"><path d="${inner}" fill="none" stroke="${color}" stroke-width="${bw}"/></svg>`
-  const band = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
+  const stroke = (c) =>
+    `url("data:image/svg+xml,${encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${st.w}" height="${st.h}" viewBox="0 0 ${st.w} ${st.h}"><path d="${inner}" fill="none" stroke="${c}" stroke-width="${bw}"/></svg>`
+    )}")`
   if (st.over) {
-    el.style.setProperty('--sq-bw', `${bw}px`)
-    el.style.setProperty('--sq-band', band)
+    // The ::after layer is filled with the border colour and masked to the curve. The mask
+    // only changes with the size, so a colour fade (hover) just swaps a colour: swapping
+    // the image every frame instead makes Safari flash it blank while it decodes.
+    const shape = `${st.w}|${st.h}|${bw}`
+    if (st.shape !== shape) {
+      st.shape = shape
+      el.style.setProperty('--sq-bw', `${bw}px`)
+      el.style.setProperty('--sq-band', stroke('#000'))
+    }
+    el.style.setProperty('--sq-c', color)
     return
   }
+  const band = stroke(color)
   const more = base.image !== 'none'
   const join = (first, rest) => (more ? `${first}, ${rest}` : first)
   el.style.backgroundImage = join(band, base.image)
