@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Reveal from './Reveal.jsx'
 import Cover from './Cover.jsx'
 import IconField from './IconField.jsx'
+import IconPattern from './IconPattern.jsx'
 import { Socials } from './Nav.jsx'
 import { profile, projects, categories, skills, certifications, education, awards, interests } from '../data.js'
 
@@ -163,6 +164,7 @@ export function Hero({ onPick, onPreview }) {
   return (
     <section className="intro-wrap" id="top">
       <IconField />
+      <IconPattern />
       <div className="container intro">
         <Reveal className="intro__me">
           <img className="intro__face" src={profile.photo} alt={`Portrait of ${profile.name}`} width="72" height="72" />

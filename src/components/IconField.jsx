@@ -31,7 +31,7 @@ import {
 
 // Logos of the tools I use, scattered over the intro. At rest they pulse in a slow
 // diagonal wave; near the pointer they grow and switch to their brand colour.
-const ICONS = [
+export const ICONS = [
   siReact, siFigma, siSwift, siSupabase, siAdobeaftereffects, siTypescript, siUnity,
   siNextdotjs, siAdobephotoshop, siPython, siTailwindcss, siXcode, siClaude, siPostgresql,
   siAdobeillustrator, siVite, siDjango, siGithub, siDotnet, siAdobepremierepro, siJavascript,
@@ -182,6 +182,8 @@ export default function IconField() {
       }
     }
     const onMove = (e) => {
+      // Hidden on phones and small windows (index.css): no growing, and no notes.
+      if (!ref.current || !ref.current.offsetWidth) return
       const r = host.getBoundingClientRect()
       px = e.clientX - r.left
       py = e.clientY - r.top
