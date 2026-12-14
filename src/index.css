@@ -184,14 +184,15 @@ h3,
 }
 
 /* Blocks: a mask unrolls from the top edge while the block rises and grows to size.
-   The animated clip-path replaces squircle.js's corner clip while it runs, so the mask is
-   rounded by the element's own radii (--sq-r, set by squircle.js); in Chrome it is unset
-   and the native corners show through. */
+   The unroll is a mask, not a clip-path: in Safari squircle.js clips the corners with
+   clip-path, and an animated clip-path would replace that clip and snap back at the end.
+   The mask exists only inside the keyframes, so nothing is masked once the reveal ends. */
 @keyframes reveal-unroll {
   from {
     opacity: 0;
     transform: translateY(40px) scale(0.96);
-    clip-path: inset(0 0 100% 0 round var(--sq-r, 0px));
+    -webkit-mask: linear-gradient(#000, #000) top / 100% 0% no-repeat;
+    mask: linear-gradient(#000, #000) top / 100% 0% no-repeat;
   }
   30% {
     opacity: 1;
@@ -199,7 +200,8 @@ h3,
   to {
     opacity: 1;
     transform: none;
-    clip-path: inset(0 0 0 0 round var(--sq-r, 0px));
+    -webkit-mask: linear-gradient(#000, #000) top / 100% 100% no-repeat;
+    mask: linear-gradient(#000, #000) top / 100% 100% no-repeat;
   }
 }
 .reveal.is-visible {
