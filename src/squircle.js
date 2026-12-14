@@ -180,34 +180,40 @@ export function installSquircles() {
   new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true })
   queue()
 
-  // Border colours that animate (hover, focus, theme fade): follow them frame by frame.
-  const running = new Set()
+  // Border colours that change (hover, focus, theme): follow them frame by frame until the
+  // colour has held still for a few frames. Transition events alone aren't enough: when a
+  // hover fade reverses midway, Safari can report the old one ending after the new one has
+  // started, which would freeze the corners on a half-faded (bright) colour.
+  const STILL_FRAMES = 8
+  const running = new Map() // element -> frames its border colour has held still
   const follow = () => {
-    for (const el of running) paintBand(el)
+    for (const [el, still] of running) {
+      const st = state.get(el)
+      const before = st && st.band
+      paintBand(el)
+      const after = st && st.band
+      if (!el.isConnected || (after === before && still + 1 >= STILL_FRAMES)) running.delete(el)
+      else running.set(el, after === before ? still + 1 : 0)
+    }
     if (running.size) requestAnimationFrame(follow)
   }
-  document.addEventListener('transitionrun', (e) => {
-    if (!e.propertyName.startsWith('border') || !e.target.hasAttribute?.('data-sq')) return
+  const track = (el) => {
     if (!running.size) requestAnimationFrame(follow)
-    running.add(e.target)
-  })
-  const settle = (e) => {
-    if (!running.delete(e.target)) return
-    paintBand(e.target)
+    running.set(el, 0)
   }
-  document.addEventListener('transitionend', settle)
-  document.addEventListener('transitioncancel', settle)
+  const onTransition = (e) => {
+    if (e.propertyName.startsWith('border') && e.target.hasAttribute?.('data-sq')) track(e.target)
+  }
+  for (const type of ['transitionrun', 'transitionend', 'transitioncancel']) document.addEventListener(type, onTransition)
 
-  // Colour changes without a transition. The theme switch repaints everything; hover and
-  // focus repaint only what sits around the element they happened on.
-  const repaintAll = () => requestAnimationFrame(() => watched.forEach((el) => paintBand(el)))
+  // Colour changes from a theme switch, hover or focus: the theme switch follows everything;
+  // hover and focus follow only what sits around the element they happened on.
+  const repaintAll = () => watched.forEach(track)
   new MutationObserver(repaintAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
   const repaintNear = (e) => {
     const scope = e.target.closest?.('a, button, label, li, [data-sq]')
     if (!scope) return
-    requestAnimationFrame(() => {
-      for (const el of watched) if (scope.contains(el) || el.contains(scope)) paintBand(el)
-    })
+    for (const el of watched) if (scope.contains(el) || el.contains(scope)) track(el)
   }
   for (const type of ['pointerover', 'pointerout', 'focusin', 'focusout']) document.addEventListener(type, repaintNear, { passive: true })
 }
