@@ -95,7 +95,8 @@ const links = [
   { to: '/contact', label: 'contact', icon: 'contact' },
 ]
 
-// Desktop: a fixed sidebar. Phones and small windows: a slim top bar.
+// Desktop: a fixed sidebar. Phones and small windows: a slim top bar (name, sound, theme)
+// and the links in a floating bar at the bottom.
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
 
@@ -141,15 +142,24 @@ export default function Nav() {
             <img src={profile.photo} alt="" width="28" height="28" />
             <span>Kurt Tristan</span>
           </Link>
-          <nav className="nav__links" aria-label="Primary">
-            <NavLink to="/projects">Projects</NavLink>
-            <NavLink to="/about">About</NavLink>
-            <NavLink to="/contact">Contact</NavLink>
+          <div className="nav__tools">
             <SoundToggle />
             <ThemeToggle />
-          </nav>
+          </div>
         </div>
       </header>
+
+      {/* Phones and small windows: the sidebar's links as a floating bar at the bottom. */}
+      <nav className="tabbar" aria-label="Primary">
+        {links.map((l) => (
+          <NavLink key={l.to} to={l.to} end={l.end} aria-label={l.label} title={l.label}>
+            <Icon name={l.icon} size={20}>{icon[l.icon]}</Icon>
+          </NavLink>
+        ))}
+        <a href={profile.resume} target="_blank" rel="noreferrer" aria-label="Résumé (PDF)" title="résumé">
+          <Icon name="resume" size={20}>{icon.resume}</Icon>
+        </a>
+      </nav>
     </>
   )
 }

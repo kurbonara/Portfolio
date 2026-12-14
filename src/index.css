@@ -1650,12 +1650,6 @@ html {
     display: none;
   }
 }
-/* Below this the name would run into the links, so show just the photo. */
-@media (max-width: 500px) {
-  .nav__home span {
-    display: none;
-  }
-}
 @media (max-width: 380px) {
   .nav__links {
     gap: 12px;
@@ -2722,6 +2716,65 @@ h3 {
   line-height: 1.6;
 }
 
+/* ---------- Top bar tools and bottom tab bar (below desktop width) ---------- */
+.nav__tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+.tabbar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 50;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  transform: translateX(-50%);
+  border: 1px solid var(--line);
+  border-radius: calc(20px * var(--sq));
+  corner-shape: squircle;
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  box-shadow: 0 16px 40px -16px var(--shadow);
+}
+.tabbar a {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 44px;
+  border-radius: calc(14px * var(--sq));
+  corner-shape: squircle;
+  color: var(--muted);
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.tabbar a:hover {
+  color: var(--ink);
+}
+.tabbar a.active {
+  background: var(--ink);
+  color: var(--bg);
+}
+/* Room at the bottom of every page so the bar never covers the last lines. */
+@media (max-width: 1099px) {
+  #root {
+    padding-bottom: 84px;
+  }
+}
+@media (min-width: 1100px) {
+  .tabbar {
+    display: none;
+  }
+}
+html.theme-switching .tabbar {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--card);
+}
+
 /* ---------- Sidebar (desktop) ---------- */
 .side {
   display: none;
@@ -2957,6 +3010,13 @@ h3 {
      stronger: a higher peak and a deeper dip. */
   --logo-peak: 0.24;
   --logo-low: 0.2;
+}
+/* Phones and small windows: no logos. They crowd the text there, and with no pointer
+   to follow they never grow or take their colour anyway. */
+@media (max-width: 1099px) {
+  .icon-field {
+    display: none;
+  }
 }
 :root[data-theme='dark'] .icon-field {
   --logo-peak: 0.13;
@@ -3253,7 +3313,7 @@ h3 {
   }
 
   /* Sidebar: each icon has its own little move. */
-  .side__links a:hover .ic--home {
+  :is(.side__links, .tabbar) a:hover .ic--home {
     rotate: -10deg;
     scale: 1.08;
   }
@@ -3261,14 +3321,14 @@ h3 {
   .ic--resume {
     transform-origin: 50% 100%;
   }
-  .side__links a:hover .ic--projects {
+  :is(.side__links, .tabbar) a:hover .ic--projects {
     rotate: 90deg;
   }
   .ic--about circle {
     transform-box: fill-box;
     transform-origin: center;
   }
-  .side__links a:hover .ic--about circle {
+  :is(.side__links, .tabbar) a:hover .ic--about circle {
     translate: 0 -2px;
     scale: 1.1;
   }
@@ -3276,10 +3336,10 @@ h3 {
     transform-box: fill-box;
     transform-origin: 50% 0;
   }
-  .side__links a:hover .ic--contact path {
+  :is(.side__links, .tabbar) a:hover .ic--contact path {
     scale: 1 -1;
   }
-  .side__links a:hover .ic--resume {
+  :is(.side__links, .tabbar) a:hover .ic--resume {
     translate: 0 -2px;
     rotate: -6deg;
   }
