@@ -126,7 +126,9 @@ function paintBand(el, cs = getComputedStyle(el)) {
   const { base } = st
   if (!key) {
     for (const k of BG) el.style[k] = ''
-    el.style.removeProperty('--sq-c')
+    // Set, not removed: custom properties inherit, so an element inside another squircle
+    // would otherwise pick up its parent's colour and shape and draw the parent's border.
+    if (st.over) el.style.setProperty('--sq-c', 'transparent')
     return
   }
   const half = bw / 2

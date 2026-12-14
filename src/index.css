@@ -157,6 +157,8 @@ p {
   content: '';
   position: absolute;
   inset: calc(-1 * var(--sq-bw, 0px));
+  /* In a grid or flex box that centres its items, an absolute box is centred and shrunk too. */
+  place-self: stretch;
   z-index: 10;
   background: var(--sq-c, transparent);
   -webkit-mask: var(--sq-band, none) 0 0 / 100% 100% no-repeat;
